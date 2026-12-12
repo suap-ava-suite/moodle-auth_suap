@@ -140,7 +140,7 @@ Tabela baseada no fluxo de criação/atualização em ``auth.php::create_or_upda
    * - ``profile_field_campus_sigla``
      - Sim
      - Sim
-     - ``campus`` (ou ``vinculo.campus``).
+     - ``campus`` (ou ``vinculo.campus``, se vazio). Se ambos vierem vazios, mantém o valor atual.
    * - ``profile_field_last_login``
      - Sim
      - Sim

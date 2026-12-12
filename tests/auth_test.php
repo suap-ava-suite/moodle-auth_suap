@@ -179,6 +179,51 @@ final class auth_test extends \advanced_testcase {
     }
 
     /**
+     * Lê a sigla do campus gravada no perfil do usuário.
+     *
+     * @param int $userid
+     * @return string|null
+     */
+    protected function campus_sigla(int $userid): ?string {
+        global $CFG;
+        require_once($CFG->dirroot . '/user/profile/lib.php');
+        $profile = profile_user_record($userid, false);
+        return $profile->campus_sigla ?? null;
+    }
+
+    /**
+     * A sigla do campus vem da raiz do payload ou, se ali vier vazia, do vínculo corrente.
+     */
+    public function test_create_or_update_user_campus_sigla_falls_back_to_vinculo(): void {
+        $plugin = new \auth_plugin_suap();
+
+        $payload = $this->estrangeiro_payload();
+        $user = $plugin->create_or_update_user($payload);
+        $this->assertSame('ZL', $this->campus_sigla($user->id));
+
+        $payload->campus = '';
+        $payload->vinculo = (object) ['campus' => 'CNAT'];
+        $user = $plugin->create_or_update_user($payload);
+        $this->assertSame('CNAT', $this->campus_sigla($user->id));
+    }
+
+    /**
+     * Uma sigla já cadastrada não pode ser apagada quando o SUAP passa a devolver campus vazio.
+     */
+    public function test_create_or_update_user_keeps_campus_sigla_when_suap_campus_empty(): void {
+        $plugin = new \auth_plugin_suap();
+
+        $payload = $this->estrangeiro_payload();
+        $plugin->create_or_update_user($payload);
+
+        $payload->campus = '';
+        $payload->vinculo = (object) ['campus' => ''];
+        $user = $plugin->create_or_update_user($payload);
+
+        $this->assertSame('ZL', $this->campus_sigla($user->id));
+    }
+
+    /**
      * Falha no endpoint de vínculos (aqui: conexão recusada) não pode impedir o login.
      */
     public function test_meus_vinculos_failure_returns_empty_list(): void {

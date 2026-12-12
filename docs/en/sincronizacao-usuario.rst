@@ -141,7 +141,7 @@ Table based on the creation/update flow in ``auth.php::create_or_update_user()``
    * - ``profile_field_campus_sigla``
      - Yes
      - Yes
-     - ``campus`` (or ``vinculo.campus``).
+     - ``campus`` (or ``vinculo.campus`` when empty). If both are empty, the current value is kept.
    * - ``profile_field_last_login``
      - Yes
      - Yes
