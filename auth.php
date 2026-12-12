@@ -588,7 +588,11 @@ class auth_plugin_suap extends auth_oauth2\auth {
         $usuario->profile_field_email_secundario = $userdata->email_secundario ?? null;
         $usuario->profile_field_email_google_classroom = $userdata->email_google_classroom ?? null;
         $usuario->profile_field_email_academico = $userdata->email_academico ?? null;
-        $usuario->profile_field_campus_sigla = $userdata->campus ?? ($userdata->vinculo->campus ?? null);
+        // O SUAP devolve "" (e não null) quando não há campus; sem sigla, preserva a já cadastrada.
+        $campussigla = trim($this->first_non_empty($userdata->campus ?? null, $userdata->vinculo->campus ?? null));
+        if ($campussigla !== '') {
+            $usuario->profile_field_campus_sigla = $campussigla;
+        }
         $usuario->profile_field_last_login = \json_encode($userdata);
         $usuario->profile_field_tipo_usuario = $userdata->tipo_usuario ?? null;
 
