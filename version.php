@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'auth_suap';
-$plugin->release = '4.5.087';
-$plugin->version = 2026_12_12_087;
+$plugin->release = '4.5.088';
+$plugin->version = 20261212088;
 $plugin->maturity = MATURITY_STABLE;
 $plugin->requires = 2024100700;

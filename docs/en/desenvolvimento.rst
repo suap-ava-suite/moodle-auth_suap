@@ -7,7 +7,7 @@ Versioning
 Whenever files in the ``db/`` or ``lang/`` folders change, ``version.php`` must be
 incremented:
 
-* ``$plugin->version`` follows the ``YYYY_MM_DD_XXX`` pattern, where ``YYYY_MM_DD`` reflects
+* ``$plugin->version`` follows the ``YYYYMMDDXXX`` pattern, digits only (Moodle's ZIP installer rejects underscores), where ``YYYYMMDD`` reflects
   the date of the change.
 * ``$plugin->release`` follows the ``4.5.XXX`` pattern.
 * ``XXX`` is the same value in both fields and must be incremented by 1 on every change to

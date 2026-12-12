@@ -7,7 +7,7 @@ Versionamento
 Sempre que houver alteração em arquivos das pastas ``db/`` ou ``lang/``, ``version.php`` deve
 ser incrementado:
 
-* ``$plugin->version`` segue o padrão ``YYYY_MM_DD_XXX``, onde ``YYYY_MM_DD`` reflete a data
+* ``$plugin->version`` segue o padrão ``YYYYMMDDXXX``, só com dígitos (o instalador de ZIP do Moodle recusa sublinhados), onde ``YYYYMMDD`` reflete a data
   da alteração.
 * ``$plugin->release`` segue o padrão ``4.5.XXX``.
 * ``XXX`` é o mesmo valor nos dois campos e deve ser incrementado em 1 a cada alteração nessas
